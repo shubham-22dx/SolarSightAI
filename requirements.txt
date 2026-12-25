@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+opencv-python
+pillow
+scikit-learn
+jupyter
+fastapi
+uvicorn
+python-multipart
+fpdf2
