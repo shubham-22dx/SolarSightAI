@@ -61,3 +61,7 @@ def report(item_id: int):
     pdf.multi_cell(0, 6, "Left: input image. Right: Grad-CAM. This is an AI screening aid, not a certified inspection.")
     return Response(bytes(pdf.output()), media_type="application/pdf",
                     headers={"Content-Disposition": f"attachment; filename=report_{item_id}.pdf"})
+from fastapi.staticfiles import StaticFiles
+
+if (ROOT / "frontend" / "dist").exists():
+    app.mount("/", StaticFiles(directory=ROOT / "frontend" / "dist", html=True))
