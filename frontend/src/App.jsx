@@ -7,6 +7,8 @@ export default function App() {
   const [status, setStatus] = useState("");
   const [history, setHistory] = useState([]);
   const [dragging, setDragging] = useState(false);
+  const [heat, setHeat] = useState(100);
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     fetch("/history").then((r) => r.json()).then(setHistory).catch(() => {});
@@ -16,6 +18,7 @@ export default function App() {
     if (!file) return;
     setPreview(URL.createObjectURL(file));
     setResult(null);
+    setHeat(100);
     setStatus("Analyzing your cell...");
 
     const body = new FormData();
@@ -31,6 +34,15 @@ export default function App() {
   }
 
   const tone = (r) => (r === "Healthy" ? "good" : "bad");
+  const healthy = history.filter((h) => h.result === "Healthy").length;
+  const stats = [
+    ["Recent scans", history.length, ""],
+    ["Healthy", healthy, "good"],
+    ["Defective", history.length - healthy, "bad"],
+  ];
+  const shown = history.filter(
+    (h) => filter === "All" || (filter === "Healthy") === (h.result === "Healthy")
+  );
 
   return (
     <>
@@ -40,6 +52,15 @@ export default function App() {
       </header>
 
       <main>
+        <div className="stats">
+          {stats.map(([label, value, cls]) => (
+            <div className={`stat ${cls}`} key={label}>
+              <b>{value}</b>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+
         <label
           className={dragging ? "drop over" : "drop"}
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -66,28 +87,29 @@ export default function App() {
 
         {preview && (
           <section className="card">
-            <div className="images">
-              <figure>
-                <img src={preview} alt="Uploaded cell" />
-                <figcaption>Your image</figcaption>
-              </figure>
+            <div className="stack">
+              <img src={preview} alt="Uploaded cell" />
               {result && (
-                <figure>
-                  <img src={`data:image/png;base64,${result.gradcam_png_base64}`} alt="Grad-CAM" />
-                  <figcaption>What influenced the model</figcaption>
-                </figure>
+                <img
+                  className="overlay"
+                  style={{ opacity: heat / 100 }}
+                  src={`data:image/png;base64,${result.gradcam_png_base64}`}
+                  alt="Grad-CAM"
+                />
               )}
             </div>
 
             {result && (
               <div className={tone(result.result)}>
+                <label className="slider">
+                  Heatmap strength: {heat}%
+                  <input type="range" min="0" max="100" value={heat} onChange={(e) => setHeat(Number(e.target.value))} />
+                </label>
                 <h2>{result.result}</h2>
                 <div className="meter">
                   <div style={{ width: `${result.defect_score * 100}%` }} />
                 </div>
-                <p>
-                  Defect score {(result.defect_score * 100).toFixed(1)}% (above 50% counts as defective)
-                </p>
+                <p>Defect score {(result.defect_score * 100).toFixed(1)}% (above 50% counts as defective)</p>
                 <a className="button" href={`/report/${result.id}`}>Download PDF report</a>
               </div>
             )}
@@ -96,8 +118,13 @@ export default function App() {
 
         <section className="card">
           <h3>Recent inspections</h3>
-          {history.length === 0 && <p>No inspections yet. Upload an image to start.</p>}
-          {history.map((h) => (
+          <div className="filters">
+            {["All", "Healthy", "Defective"].map((f) => (
+              <button key={f} className={f === filter ? "on" : ""} onClick={() => setFilter(f)}>{f}</button>
+            ))}
+          </div>
+          {shown.length === 0 && <p>Nothing here yet.</p>}
+          {shown.map((h) => (
             <div className="row" key={h.id}>
               <div>
                 <strong>{h.name}</strong>

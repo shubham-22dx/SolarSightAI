@@ -26,3 +26,6 @@ Web app that classifies electroluminescence (EL) images of solar cells as health
 
 ## Dataset
 [ELPV dataset](https://github.com/zae-bayern/elpv-dataset) by Buerhop-Lutz, Deitsch et al., licensed CC BY-NC-SA 4.0. Non-commercial academic use.
+
+## Try it
+Upload any image from the `samples/` folder. They come from the [ELPV dataset](https://github.com/zae-bayern/elpv-dataset) (CC BY-NC-SA 4.0).

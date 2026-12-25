@@ -43,3 +43,14 @@ h3 { margin: 0 0 8px; }
 a { color: #1d55a5; font-weight: 600; }
 a.button { color: #fff; }
 @media (max-width: 520px) { .images, .row { flex-direction: column; } }
+.stats { display: flex; gap: 12px; margin-bottom: 20px; }
+.stat { flex: 1; background: #fff; border-radius: 14px; padding: 12px; text-align: center; box-shadow: 0 8px 24px #0f2a5c22; }
+.stat b { display: block; font-size: 1.8rem; color: var(--tone, #0f2a5c); }
+.stack { position: relative; max-width: 380px; margin: 0 auto; }
+.stack img { display: block; }
+.stack .overlay { position: absolute; inset: 0; height: 100%; }
+.slider { display: block; max-width: 380px; margin: 12px auto 0; }
+.slider input { width: 100%; }
+.filters { display: flex; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid #0f2a5c; background: #fff; color: #0f2a5c; padding: 6px 14px; border-radius: 20px; cursor: pointer; }
+.filters button.on { background: #0f2a5c; color: #fff; }
