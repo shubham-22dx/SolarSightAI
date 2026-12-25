@@ -3,6 +3,7 @@
 Web app that classifies electroluminescence (EL) images of solar cells as healthy or potentially defective, with Grad-CAM explanations, inspection history and PDF reports.
 
 **Tech:** Python, PyTorch, FastAPI, SQLite, React (Vite)
+![SolarSightAI demo](docs/demo.png)
 
 ## Results (test set, 394 images)
 
